@@ -10,6 +10,7 @@ public class CblIonicPluginPlugin: CAPPlugin {
     
     var collectionChangeListeners = [String: Any]()
     var collectionDocumentChangeListeners = [String: Any]()
+    var listenerCollections = [String: Collection]()
     var queryChangeListeners = [String: Any]()
     
     var replicatorChangeListeners = [String: Any]()
@@ -1396,6 +1397,7 @@ public class CblIonicPluginPlugin: CAPPlugin {
                         call.resolve(data)
                     })
                 self.collectionChangeListeners[changeListenerToken] = listener
+                self.listenerCollections[changeListenerToken] = collection
             } catch {
                 DispatchQueue.main.async {
                     call.reject("Error setting collection listener \(error.localizedDescription)")
@@ -1422,6 +1424,7 @@ public class CblIonicPluginPlugin: CAPPlugin {
             }
             
             listener.remove()
+            self.listenerCollections.removeValue(forKey: changeListenerToken)
             DispatchQueue.main.async {
                 call.resolve()
             }
@@ -1458,6 +1461,7 @@ public class CblIonicPluginPlugin: CAPPlugin {
                         call.resolve(data)
                     })
                 self.collectionDocumentChangeListeners[changeListenerToken] = listener
+                self.listenerCollections[changeListenerToken] = collection
             } catch {
                 DispatchQueue.main.async {
                     call.reject("Error setting collection listener \(error.localizedDescription)")
@@ -1484,6 +1488,7 @@ public class CblIonicPluginPlugin: CAPPlugin {
             }
             
             listener.remove()
+            self.listenerCollections.removeValue(forKey: changeListenerToken)
             DispatchQueue.main.async {
                 call.resolve()
             }
