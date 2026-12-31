@@ -1386,7 +1386,13 @@ public class CblIonicPluginPlugin: CAPPlugin {
                 let listener = collection
                     .addChangeListener(queue: DispatchQueue.main, listener: { change in
                         let docIds = change.documentIDs
-                        let data: [String: Any] = ["documentIDs": docIds]
+                        let data: [String: Any] = [
+                            "documentIDs": docIds,
+                            "collection": [
+                                "name": collectionName,
+                                "scope": ["name": scopeName, "databaseName": name]
+                            ]
+                        ]
                         call.resolve(data)
                     })
                 self.collectionChangeListeners[changeListenerToken] = listener
@@ -1451,7 +1457,7 @@ public class CblIonicPluginPlugin: CAPPlugin {
                             "databaseName": name]
                         call.resolve(data)
                     })
-                self.collectionChangeListeners[changeListenerToken] = listener
+                self.collectionDocumentChangeListeners[changeListenerToken] = listener
             } catch {
                 DispatchQueue.main.async {
                     call.reject("Error setting collection listener \(error.localizedDescription)")
