@@ -1424,6 +1424,7 @@ public class CblIonicPluginPlugin: CAPPlugin {
             }
             
             listener.remove()
+            self.collectionChangeListeners.removeValue(forKey: changeListenerToken)
             self.listenerCollections.removeValue(forKey: changeListenerToken)
             DispatchQueue.main.async {
                 call.resolve()
@@ -1488,6 +1489,7 @@ public class CblIonicPluginPlugin: CAPPlugin {
             }
             
             listener.remove()
+            self.collectionDocumentChangeListeners.removeValue(forKey: changeListenerToken)
             self.listenerCollections.removeValue(forKey: changeListenerToken)
             DispatchQueue.main.async {
                 call.resolve()
